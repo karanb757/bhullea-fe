@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Send, Briefcase, Video } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
+import { SocialLinks } from "@/components/shared/social-links";
 import { navLinks } from "@/config/navigation";
 
 export function Footer() {
@@ -11,19 +11,19 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Logo className="text-cream" />
-            <p className="font-display text-sm leading-relaxed text-cream/60">
+            <p className="font-display text-base leading-relaxed text-cream/60">
               Crafted with Purity.
               <br />
               Rooted in Legacy.
             </p>
-            <p className="text-xs text-cream/40">
+            <p className="text-sm text-cream/60">
               A House of Brands, Built for Generations.
             </p>
           </div>
 
           {/* Navigation */}
           <div>
-            <p className="mb-4 font-display text-xs uppercase tracking-widest text-gold">
+            <p className="mb-4 font-display text-sm uppercase tracking-widest text-gold">
               Navigate
             </p>
             <ul className="space-y-2">
@@ -31,7 +31,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm transition hover:text-cream"
+                    className="text-base transition hover:text-cream"
                   >
                     {link.label}
                   </Link>
@@ -42,10 +42,10 @@ export function Footer() {
 
           {/* Contact & Social */}
           <div>
-            <p className="mb-4 font-display text-xs uppercase tracking-widest text-gold">
+            <p className="mb-4 font-display text-sm uppercase tracking-widest text-gold">
               Get in Touch
             </p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-base">
               <li>
                 <a
                   href="mailto:info@bhullea.com"
@@ -63,39 +63,11 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-6 flex gap-4">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="transition hover:text-cream"
-              >
-                <Send className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="transition hover:text-cream"
-              >
-                <Briefcase className="h-5 w-5" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="transition hover:text-cream"
-              >
-                <Video className="h-5 w-5" />
-              </a>
-            </div>
+            <SocialLinks className="mt-4 -ml-2" />
           </div>
         </div>
 
-        <div className="mt-12 border-t border-cream/10 pt-8 text-center text-xs text-cream/30">
+        <div className="mt-12 border-t border-cream/10 pt-8 text-center text-sm text-cream/50">
           © {new Date().getFullYear()} BHULLEA Group Private Limited. All rights
           reserved.
         </div>

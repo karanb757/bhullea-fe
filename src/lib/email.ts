@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface EmailData {
   name: string;
   email: string;
@@ -10,23 +8,20 @@ interface EmailData {
 }
 
 export async function sendContactEmail(data: EmailData) {
-  try {
-    const result = await resend.emails.send({
-      from: "BHULLEA <onboarding@resend.dev>", // Resend sandbox email
-      to: process.env.CONTACT_EMAIL_TO || "karan@bhullea.com", // Your email
-      replyTo: data.email, // Reply goes to user's email
-      subject: `New Contact Form: ${data.subject}`,
-      html: generateEmailHTML(data),
-    });
+  // Created per request so a missing key fails the request, not the build.
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  // Resend reports failures in `error` instead of throwing.
+  const { data: sent, error } = await resend.emails.send({
+    from: "BHULLEA <onboarding@resend.dev>", // Resend sandbox sender
+    to: process.env.CONTACT_EMAIL_TO || "karan@bhullea.com",
+    replyTo: data.email,
+    subject: `New Contact Form: ${data.subject}`,
+    html: generateEmailHTML(data),
+  });
 
-    return {
-      success: true,
-      messageId: result.id,
-    };
-  } catch (error) {
-    console.error("Email sending error:", error);
-    throw new Error("Failed to send email. Please try again later.");
-  }
+  if (error) throw new Error(`Email send failed: ${error.message}`);
+
+  return { messageId: sent.id };
 }
 
 // Generate professional HTML email

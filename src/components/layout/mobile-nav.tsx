@@ -11,8 +11,8 @@ export function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="text-cream lg:hidden" aria-label="Open menu">
-        <Menu className="h-4 w-4 mb-2" />
+      <SheetTrigger className="-mr-2 flex h-11 w-11 items-center justify-center text-cream lg:hidden" aria-label="Open menu">
+        <Menu className="h-7 w-7" />
       </SheetTrigger>
       <SheetContent side="right" className="border-gold/20 bg-charcoal text-cream">
         <SheetTitle className="sr-only">Menu</SheetTitle>
