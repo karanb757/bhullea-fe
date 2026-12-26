@@ -24,6 +24,23 @@ export async function sendContactEmail(data: EmailData) {
   return { messageId: sent.id };
 }
 
+/** Sends a request from the website to the seller team as a simple table. */
+export async function sendSellerEmail(subject: string, rows: [string, string][], replyTo?: string) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const html = `<h2>${escapeHtml(subject)}</h2><table cellpadding="6">${rows
+    .map(([label, value]) => `<tr><th align="left" valign="top">${escapeHtml(label)}</th><td style="white-space:pre-wrap">${escapeHtml(value)}</td></tr>`)
+    .join("")}</table>`;
+  const { error } = await resend.emails.send({
+    from: "BHULLEA <onboarding@resend.dev>", // Resend sandbox sender
+    to: process.env.SALES_EMAIL_TO || process.env.CONTACT_EMAIL_TO || "karan@bhullea.com",
+    replyTo,
+    subject,
+    html,
+  });
+
+  if (error) throw new Error(`Email send failed: ${error.message}`);
+}
+
 // Generate professional HTML email
 function generateEmailHTML(data: EmailData): string {
   return `

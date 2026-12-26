@@ -8,7 +8,7 @@ export function PageHero({
   alt,
 }: {
   title: string;
-  lines: string[];
+  lines: React.ReactNode[];
   image: string;
   alt: string;
 }) {
@@ -19,8 +19,8 @@ export function PageHero({
       <Reveal className="relative px-6 pt-24 pb-10 [text-shadow:0_2px_16px_rgb(0_0_0/0.5)]">
         <h1 className="text-5xl tracking-wide uppercase md:text-7xl">{title}</h1>
         <p className="mt-4 text-xl leading-snug md:text-3xl">
-          {lines.map((line) => (
-            <span key={line} className="block">
+          {lines.map((line, i) => (
+            <span key={i} className="block">
               {line}
             </span>
           ))}

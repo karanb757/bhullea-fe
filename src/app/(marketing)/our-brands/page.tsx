@@ -1,12 +1,14 @@
-import Image from "next/image";
 import { PageHero } from "@/components/layout/page-hero";
-import { BrandsGrid } from "@/components/sections/brands/brands-grid";
+import { Chapters } from "@/components/sections/brands/chapters";
 import { Container } from "@/components/shared/container";
+import { CTAButton } from "@/components/shared/cta-button";
+import { H2O } from "@/components/shared/h2o";
+import { PhotoSplit } from "@/components/shared/photo-split";
 import { Section } from "@/components/shared/section";
 
 export const metadata = {
   title: "Our Brands",
-  description: "A growing family of brands, built for a better tomorrow.",
+  description: "BHULLEA H₂O is our first chapter. More from the House of BHULLEA is coming soon.",
 };
 
 export default function OurBrandsPage() {
@@ -14,23 +16,24 @@ export default function OurBrandsPage() {
     <>
       <PageHero
         title="Our Brands"
-        lines={["A growing family of brands,", "built for a better tomorrow."]}
+        lines={["One House.", "Many chapters."]}
         image="/images/hero/h2o-stream.png"
         alt="River running through a mountain valley"
       />
       <Section className="bg-cream">
-        <Container className="max-w-5xl">
-          <BrandsGrid />
+        <Container className="space-y-16">
+          <PhotoSplit image="/images/photos/pour.jpg" alt="Water being poured into a glass" title={<>BHULLEA <H2O />: our first chapter</>}>
+            <p>Water is on every table and in every journey. It is the plainest thing a house can offer, and the one where trust matters most.</p>
+            <p>Know where it begins. Know how it is prepared. Know what goes into every bottle.</p>
+            <CTAButton href="/h2o">Explore the water</CTAButton>
+          </PhotoSplit>
+          <PhotoSplit image="/images/photos/carafe.jpg" alt="A carafe of water with two glasses" title="For the home and for business" flip>
+            <p>Order a single bottle, a set of 30 or a set of 90. For larger quantities, our seller team handles the request directly.</p>
+            <CTAButton href="/shop" variant="outlineDark">Visit the shop</CTAButton>
+          </PhotoSplit>
         </Container>
       </Section>
-      <section className="relative flex min-h-80 items-center justify-center overflow-hidden bg-charcoal px-6 text-center text-cream">
-        <Image src="/images/journal/hero.png" alt="" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-[#0a1520]/60" />
-        <blockquote className="relative text-2xl leading-snug md:text-3xl">
-          “Different brands. A shared purpose.
-          <br />A brighter tomorrow.”
-        </blockquote>
-      </section>
+      <Chapters showWater={false} />
     </>
   );
 }

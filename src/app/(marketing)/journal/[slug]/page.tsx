@@ -1,9 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/shared/reveal";
 import { Container } from "@/components/shared/container";
-import { posts } from "@/data/journal";
+import { PostCard } from "@/components/sections/journal/post-card";
+import { formatDate, posts, relatedPosts } from "@/data/journal";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return posts.map(({ slug }) => ({ slug }));
@@ -14,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = posts.find((p) => p.slug === slug);
   return {
     title: post ? `${post.title} — Journal` : "Journal",
+    description: post?.excerpt,
   };
 }
 
@@ -25,16 +30,7 @@ export default async function JournalPostPage({
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
 
-  if (!post) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-cream text-charcoal">
-        <p className="font-heading text-3xl">Post not found.</p>
-        <Link href="/journal" className="mt-6 font-display text-sm text-gold underline">
-          ← Back to Journal
-        </Link>
-      </div>
-    );
-  }
+  if (!post) notFound();
 
   return (
     <>
@@ -52,7 +48,7 @@ export default async function JournalPostPage({
         <div className="relative z-10 mx-auto w-full max-w-3xl px-6 pb-16 pt-40 lg:px-10">
           <Reveal>
             <p className="font-display text-xs uppercase tracking-widest text-gold">
-              {post.category} · {post.readingTime}
+              {post.category} · {formatDate(post.date)} · {post.readingTime}
             </p>
             <h1 className="mt-3 font-heading text-4xl leading-tight md:text-6xl">
               {post.title}
@@ -73,14 +69,47 @@ export default async function JournalPostPage({
             </Link>
             <Reveal>
               <div className="prose prose-lg prose-stone max-w-none">
-                {post.body.split("\n\n").map((para, i) => (
-                  <p key={i} className="mb-5 leading-relaxed text-charcoal/75">
-                    {para}
-                  </p>
-                ))}
+                {post.body.split("\n\n").map((para) =>
+                  para.startsWith("## ") ? (
+                    <h2 key={para} className="mt-10 mb-4 text-3xl">
+                      {para.slice(3)}
+                    </h2>
+                  ) : (
+                    <p key={para} className="mb-5 text-lg leading-relaxed text-charcoal/80">
+                      {para}
+                    </p>
+                  ),
+                )}
+                {post.sources && (
+                  <div className="mt-10 border-t border-charcoal/15 pt-6">
+                    <h2 className="text-xl font-semibold">Sources</h2>
+                    <ul className="mt-2 list-disc pl-5">
+                      {post.sources.map((source) => (
+                        <li key={source.url}>
+                          <a className="underline" href={source.url} target="_blank" rel="noreferrer">
+                            {source.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-charcoal/10 bg-cream py-14">
+        <Container>
+          <h2 className="mb-8 text-3xl">Related stories</h2>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {relatedPosts(post).map((related) => (
+              <li key={related.slug}>
+                <PostCard post={related} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
     </>

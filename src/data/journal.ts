@@ -1,57 +1,39 @@
-export interface Post {
+import { brandPosts } from "./journal-posts/brand";
+import { housePosts } from "./journal-posts/house";
+import { waterPosts } from "./journal-posts/water";
+
+export interface PostSource {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
-  image: string;
-  readingTime: string;
+  /** File name in public/images/photos. */
+  photo: string;
+  date: string;
+  /** Paragraphs separated by blank lines; "## " starts a subheading. */
   body: string;
+  sources?: { label: string; url: string }[];
 }
 
-export const posts: Post[] = [
-  {
-    slug: "story-behind-bhullea",
-    title: "The Story Behind BHULLEA",
-    excerpt: "Our vision, our values and why we began this journey.",
-    category: "Behind the Brand",
-    image: "/images/journal/story.png",
-    readingTime: "4 min read",
-    body: `BHULLEA was born from a simple belief — that true progress is built on purity, purpose and responsible growth. A modern Indian house of brands, inspired by our rich heritage and driven by a brighter future.\n\nWe began with water because water is life. It is purity in its most essential form. BHULLEA H₂O is our first chapter — a promise to deliver something pure, something meaningful, something built to last.\n\nThis is just the beginning.`,
-  },
-  {
-    slug: "why-clean-water-matters",
-    title: "Why Clean Water Matters",
-    excerpt: "Exploring the role of pure water in a healthier life.",
-    category: "Water & Wellness",
-    image: "/images/journal/clean-water.png",
-    readingTime: "3 min read",
-    body: `Access to clean water is one of the most fundamental human rights — yet millions across India still lack it. At BHULLEA, we believe that premium water shouldn't mean compromise on purpose.\n\nEvery bottle of BHULLEA H₂O is a step toward a cleaner, healthier tomorrow — for you, and for the communities we serve.`,
-  },
-  {
-    slug: "a-more-responsible-tomorrow",
-    title: "A More Responsible Tomorrow",
-    excerpt: "Our approach to sustainability and a cleaner planet.",
-    category: "Sustainability",
-    image: "/images/journal/sustainability.png",
-    readingTime: "5 min read",
-    body: `Responsibility isn't a value we wear on our sleeve — it is built into every decision we make. From our sourcing to our packaging, we are committed to minimising our footprint and maximising our impact on the planet.`,
-  },
-  {
-    slug: "building-for-generations",
-    title: "Building for Generations",
-    excerpt: "A personal note from our founder.",
-    category: "Founder Notes",
-    image: "/images/journal/founder.png",
-    readingTime: "3 min read",
-    body: `A personal note from our founder: We didn't start BHULLEA to build a company. We started it to build a legacy — one that our children and grandchildren can be proud of. Every brand we create, every product we launch, is a brick in that foundation.`,
-  },
-  {
-    slug: "our-journey-begins",
-    title: "Our Journey Begins",
-    excerpt: "Milestones, announcements and what's next.",
-    category: "Company Updates",
-    image: "/images/journal/journey.png",
-    readingTime: "2 min read",
-    body: `Today marks a milestone in the story of BHULLEA. We are proud to announce the launch of our flagship brand, BHULLEA H₂O — premium water, crafted with purity and rooted in legacy. This is the first of many chapters.`,
-  },
-];
+export type Post = Omit<PostSource, "photo"> & { image: string; readingTime: string };
+
+export const posts: Post[] = [...brandPosts, ...waterPosts, ...housePosts]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map(({ photo, ...post }) => ({
+    ...post,
+    image: `/images/photos/${photo}.jpg`,
+    readingTime: `${Math.ceil(post.body.split(/\s+/).length / 200)} min read`,
+  }));
+
+export function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Same category first, then the newest of the rest. */
+export function relatedPosts(post: Post, count = 3) {
+  const others = posts.filter((other) => other.slug !== post.slug);
+  return [
+    ...others.filter((other) => other.category === post.category),
+    ...others.filter((other) => other.category !== post.category),
+  ].slice(0, count);
+}

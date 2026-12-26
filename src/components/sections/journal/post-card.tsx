@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Post } from "@/data/journal";
+import { formatDate, type Post } from "@/data/journal";
 
 export function PostCard({ post }: { post: Post }) {
   return (
@@ -20,6 +20,9 @@ export function PostCard({ post }: { post: Post }) {
       </div>
       <div className="flex grow flex-col p-5">
         <p className="font-semibold text-ink/60">{post.category}</p>
+        <p className="text-ink/60">
+          {formatDate(post.date)} · {post.readingTime}
+        </p>
         <h2 className="mt-1 text-2xl leading-tight font-semibold">{post.title}</h2>
         <p className="mt-2 grow text-lg leading-snug text-ink/70">{post.excerpt}</p>
         <span className="mt-4 flex items-center gap-2 font-semibold transition group-hover:text-gold-dark">

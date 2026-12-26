@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { navLinks, shopLink } from "@/config/navigation";
 import { useScrollPosition } from "@/hooks/use-scroll-position";
 import { Logo } from "@/components/shared/logo";
+import { CartLink } from "@/components/sections/shop/cart-link";
 import { MobileNav } from "./mobile-nav";
 
 export function Navbar() {
@@ -50,7 +51,10 @@ export function Navbar() {
           </Link>
         </nav>
 
-        <MobileNav />
+        <div className="flex items-center gap-2 lg:ml-4">
+          <CartLink />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/data/journal";
+import { products } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...["/shop", ...products.map((p) => `/shop/${p.id}`), ...posts.map((p) => `/journal/${p.slug}`)].map((path) => ({
+      url: `https://bhullea.com${path}`,
+    })),
     {
       url: "https://bhullea.com",
       lastModified: new Date(),

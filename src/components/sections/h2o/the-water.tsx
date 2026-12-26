@@ -22,8 +22,8 @@ export function TheWater() {
         <Reveal delay={0.1}>
           <h2 className="text-4xl uppercase">The Water</h2>
           <p className="mt-5 text-xl leading-relaxed text-ink/85">
-            Naturally sourced. Carefully purified. Thoughtfully bottled. BHULLEA H₂O is more than water — it is a
-            promise of purity, crafted with modern technology and a deep respect for nature.
+            Know where it begins. Know how it is prepared. Know what goes into every bottle. BHULLEA H₂O is our first
+            chapter, and we want it to be judged on what we can show.
           </p>
           <CTAButton href="#the-source" variant="outlineDark" className="mt-7">
             Learn More
