@@ -5,7 +5,7 @@
   --color-gold: #d4a964;
   --color-gold-dark: #b98a45;
 
-  --font-heading: var(--font-cinzel), "Times New Roman", serif;
-  --font-display: var(--font-cinzel), "Times New Roman", serif;
-  --font-sans: var(--font-cinzel), "Times New Roman", serif;
+  --font-heading: var(--font-serif), "Times New Roman", serif;
+  --font-display: var(--font-serif), "Times New Roman", serif;
+  --font-sans: var(--font-serif), "Times New Roman", serif;
 }

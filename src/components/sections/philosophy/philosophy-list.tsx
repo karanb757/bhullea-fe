@@ -1,56 +1,39 @@
 import Image from "next/image";
-import { philosophyPillars } from "@/data/philosophy";
-import { Reveal } from "@/components/shared/reveal";
+import { Plus } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
+import { Reveal } from "@/components/shared/reveal";
+import { philosophyPillars } from "@/data/philosophy";
 
 export function PhilosophyList() {
   return (
-    <Section className="bg-cream text-charcoal">
-      <Container>
-        <div className="space-y-0 divide-y divide-charcoal/10">
-          {philosophyPillars.map((pillar, i) => {
-            const Icon = pillar.icon;
-            const isEven = i % 2 === 1;
-            return (
-              <Reveal key={pillar.title} delay={i * 0.1}>
-                <div
-                  className={`grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:gap-20 ${
-                    isEven ? "lg:[direction:rtl]" : ""
-                  }`}
-                >
-                  {/* Image */}
-                  <div className={isEven ? "lg:[direction:ltr]" : ""}>
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-sm">
-                      <Image
-                        src={pillar.image}
-                        alt={pillar.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Text */}
-                  <div className={`flex items-start gap-5 ${isEven ? "lg:[direction:ltr]" : ""}`}>
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40">
-                      <Icon className="h-5 w-5 text-gold" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="font-display text-xs uppercase tracking-widest text-gold">
-                        0{i + 1}
-                      </span>
-                      <h3 className="mt-1 font-heading text-3xl">{pillar.title.toUpperCase()}</h3>
-                      <p className="mt-4 leading-relaxed text-charcoal/70">{pillar.body}</p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+    <section className="bg-cream py-10 md:py-14">
+      <Container className="max-w-5xl space-y-8">
+        {philosophyPillars.map((pillar) => (
+          <Reveal key={pillar.title}>
+            <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,17rem)_auto_1fr] sm:gap-8">
+              <div className="relative aspect-[17/10] overflow-hidden rounded-sm">
+                <Image
+                  src={pillar.image}
+                  alt={pillar.imageAlt}
+                  fill
+                  sizes="(min-width: 640px) 272px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <span
+                aria-hidden
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-gold-dark/30 text-gold-dark/70 sm:flex"
+              >
+                <Plus className="h-5 w-5" strokeWidth={1} />
+              </span>
+              <div>
+                <h2 className="text-2xl font-semibold uppercase">{pillar.title}</h2>
+                <p className="mt-2 max-w-md text-lg leading-snug text-ink/80">{pillar.body}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
       </Container>
-    </Section>
+    </section>
   );
 }

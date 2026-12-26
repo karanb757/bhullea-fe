@@ -21,10 +21,10 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
           ? "bg-charcoal/80 py-3 shadow-lg backdrop-blur-md"
-          : "bg-linear-to-b from-black/40 to-transparent py-3 md:py-5 lg:py-5 xl:py-5",
+          : "bg-linear-to-b from-black/65 to-transparent py-4 md:py-6",
       )}
     >
-      <div className="flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-20">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
         <Logo />
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
@@ -32,8 +32,9 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "font-display text-base font-medium tracking-wide text-cream/85 transition hover:text-cream",
+                "font-display text-lg font-medium text-cream/90 transition hover:text-cream",
                 isActive(link.href) &&
                   "text-cream underline decoration-gold decoration-1 underline-offset-8",
               )}
@@ -43,7 +44,7 @@ export function Navbar() {
           ))}
           <Link
             href={shopLink.href}
-            className="rounded-sm border border-cream/70 px-6 py-1.5 font-display text-[15px] font-semibold text-cream transition hover:bg-cream hover:text-charcoal"
+            className="rounded-sm border border-cream/70 px-7 py-1.5 font-display text-lg font-semibold text-cream transition hover:bg-cream hover:text-charcoal"
           >
             {shopLink.label}
           </Link>

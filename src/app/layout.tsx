@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cinzel } from "@/lib/fonts";
+import { serif } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -18,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cinzel.variable}>
-      <body className="bg-cream font-cinzel text-charcoal antialiased">
+    <html lang="en" className={serif.variable}>
+      <body className="bg-cream text-charcoal antialiased">
         {children}
       </body>
     </html>

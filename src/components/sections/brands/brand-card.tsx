@@ -1,54 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { type Brand } from "@/config/brands";
-import { Reveal } from "@/components/shared/reveal";
+import type { UpcomingBrand } from "@/config/brands";
 
-export function BrandCard({ brand }: { brand: Brand }) {
-  const isLive = brand.status === "live";
-
+export function BrandCard({ brand: { name, description, icon: Icon, color } }: { brand: UpcomingBrand }) {
   return (
-    <Reveal>
-      <div className="group relative flex flex-col overflow-hidden rounded-sm border border-charcoal/10 bg-cream">
-        {/* Logo area */}
-        <div className="flex h-40 items-center justify-center bg-charcoal/5 p-8">
-          <div className="relative h-16 w-full">
-            <Image
-              src={brand.logo}
-              alt={`${brand.name} logo`}
-              fill
-              sizes="200px"
-              className="object-contain"
-            />
-          </div>
-        </div>
-
-        {/* Text */}
-        <div className="flex flex-1 flex-col p-6">
-          <p className="font-display text-xs uppercase tracking-widest text-gold">
-            {brand.category}
-          </p>
-          <h3 className="mt-1 font-heading text-lg text-charcoal">{brand.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-charcoal/60">
-            {brand.description}
-          </p>
-
-          <div className="mt-auto pt-5">
-            {isLive ? (
-              <Link
-                href={brand.href}
-                className="flex items-center gap-2 font-display text-xs uppercase tracking-widest text-charcoal transition group-hover:text-gold"
-              >
-                Learn More <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            ) : (
-              <span className="font-display text-xs uppercase tracking-widest text-charcoal/40">
-                Coming Soon
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-    </Reveal>
+    <div className="flex h-full flex-col items-center justify-center gap-4 rounded-sm border border-charcoal/10 bg-[#ede6da] px-6 py-10 text-center">
+      <Icon className={`h-20 w-20 ${color}`} strokeWidth={1} aria-hidden />
+      <h2 className="text-3xl leading-tight">
+        BHULLEA <span className="block">{name}</span>
+      </h2>
+      <p className="text-lg text-ink/80">{description}</p>
+      <span className="rounded-sm border border-gold-dark/40 px-6 py-1.5 font-semibold text-ink/70">Coming Soon</span>
+    </div>
   );
 }

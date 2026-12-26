@@ -3,58 +3,17 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/shared/reveal";
 import { Container } from "@/components/shared/container";
-
-// Static post data — replace with MDX/gray-matter when content is ready
-const posts: Record<
-  string,
-  { title: string; category: string; image: string; body: string; readingTime: string }
-> = {
-  "story-behind-bhullea": {
-    title: "The Story Behind BHULLEA",
-    category: "Behind the Brand",
-    image: "/images/journal/story.jpg",
-    readingTime: "4 min read",
-    body: `BHULLEA was born from a simple belief — that true progress is built on purity, purpose and responsible growth. A modern Indian house of brands, inspired by our rich heritage and driven by a brighter future.\n\nWe began with water because water is life. It is purity in its most essential form. BHULLEA H₂O is our first chapter — a promise to deliver something pure, something meaningful, something built to last.\n\nThis is just the beginning.`,
-  },
-  "why-clean-water-matters": {
-    title: "Why Clean Water Matters",
-    category: "Water & Wellness",
-    image: "/images/journal/clean-water.jpg",
-    readingTime: "3 min read",
-    body: `Access to clean water is one of the most fundamental human rights — yet millions across India still lack it. At BHULLEA, we believe that premium water shouldn't mean compromise on purpose.\n\nEvery bottle of BHULLEA H₂O is a step toward a cleaner, healthier tomorrow — for you, and for the communities we serve.`,
-  },
-  "a-more-responsible-tomorrow": {
-    title: "A More Responsible Tomorrow",
-    category: "Sustainability",
-    image: "/images/journal/sustainability.jpg",
-    readingTime: "5 min read",
-    body: `Responsibility isn't a value we wear on our sleeve — it is built into every decision we make. From our sourcing to our packaging, we are committed to minimising our footprint and maximising our impact on the planet.`,
-  },
-  "building-for-generations": {
-    title: "Building for Generations",
-    category: "Founder Notes",
-    image: "/images/journal/founder.jpg",
-    readingTime: "3 min read",
-    body: `A personal note from our founder: We didn't start BHULLEA to build a company. We started it to build a legacy — one that our children and grandchildren can be proud of. Every brand we create, every product we launch, is a brick in that foundation.`,
-  },
-  "our-journey-begins": {
-    title: "Our Journey Begins",
-    category: "Company Updates",
-    image: "/images/journal/journey.jpg",
-    readingTime: "2 min read",
-    body: `Today marks a milestone in the story of BHULLEA. We are proud to announce the launch of our flagship brand, BHULLEA H₂O — premium water, crafted with purity and rooted in legacy. This is the first of many chapters.`,
-  },
-};
+import { posts } from "@/data/journal";
 
 export function generateStaticParams() {
-  return Object.keys(posts).map((slug) => ({ slug }));
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = posts[slug];
+  const post = posts.find((p) => p.slug === slug);
   return {
-    title: post ? `${post.title} — BHULLEA Journal` : "Journal — BHULLEA",
+    title: post ? `${post.title} — Journal` : "Journal",
   };
 }
 
@@ -64,7 +23,7 @@ export default async function JournalPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = posts[slug];
+  const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
     return (

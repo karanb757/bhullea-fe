@@ -1,8 +1,7 @@
-import { Cinzel } from "next/font/google";
+import { EB_Garamond } from "next/font/google";
 
-export const cinzel = Cinzel({
+export const serif = EB_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-cinzel",
+  variable: "--font-serif",
   display: "swap",
 });
